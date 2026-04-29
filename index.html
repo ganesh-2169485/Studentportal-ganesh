@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Tech Student Portal</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+         :root {
+            --neon-cyan: #00f2ff;
+            --deep-ocean: #000b18;
+            --error-red: #ff4d4d;
+            --glow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background: radial-gradient(circle at center, #001f3f 0%, var(--deep-ocean) 100%);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .bubble-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: rise 12s infinite ease-in;
+        }
+        
+        @keyframes rise {
+            0% {
+                transform: translateY(0);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-130vh);
+                opacity: 0;
+            }
+        }
+        
+        .bubble:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 15%;
+            animation-duration: 10s;
+        }
+        
+        .bubble:nth-child(2) {
+            width: 20px;
+            height: 20px;
+            left: 80%;
+            animation-duration: 15s;
+        }
+        
+        .portal-container {
+            display: flex;
+            width: 1100px;
+            height: 700px;
+            background: rgba(0, 22, 45, 0.85);
+            backdrop-filter: blur(25px);
+            border-radius: 40px;
+            border: 2px solid rgba(0, 242, 255, 0.3);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), var(--glow);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        
+        .sidebar {
+            flex: 0 0 25%;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 50px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            color: var(--neon-cyan);
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+        
+        .step {
+            position: relative;
+            margin-bottom: 45px;
+            display: flex;
+            align-items: center;
+            color: #5f748d;
+            transition: 0.5s;
+            font-size: 0.9rem;
+        }
+        
+        .step.active {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+        
+        .step-num {
+            width: 30px;
+            height: 30px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 70px 90px;
+            position: relative;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            margin-bottom: 8px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .hint {
+            font-size: 0.7rem;
+            color: #8b949e;
+            margin-bottom: 15px;
+            display: block;
+            line-height: 1.4;
+        }
+        
+        input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+        
+        input:focus {
+            border-color: var(--neon-cyan);
+            outline: none;
+            background: rgba(0, 242, 255, 0.05);
+        }
+        
+        .continue-btn {
+            background: var(--neon-cyan);
+            color: #000b18;
+            padding: 16px 50px;
+            border-radius: 50px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .continue-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--neon-cyan);
+        }
+        
+        .id-card {
+            border: 2px solid var(--neon-cyan);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), transparent);
+            box-shadow: var(--glow);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bubble-container">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="portal-container" id="portalFrame">
+        <aside class="sidebar">
+            <div class="logo">GCF PORTAL</div>
+            <div class="step-list">
+                <div class="step active" id="s1">
+                    <div class="step-num">1</div> Identity</div>
+                <div class="step" id="s2">
+                    <div class="step-num">2</div> Academic</div>
+                <div class="step" id="s3">
+                    <div class="step-num">3</div> Security</div>
+                <div class="step" id="s4">
+                    <div class="step-num">4</div> Verify</div>
+                <div class="step" id="s5">
+                    <div class="step-num">5</div> Finalize</div>
+            </div>
+            <div style="font-size: 0.8rem; color: #5f748d;">System Date: <span id="currentDate"></span></div>
+        </aside>
+
+        <main class="main-content">
+            <form id="portalForm">
+                <!-- STEP 1 -->
+                <div class="form-section active" id="section1">
+                    <h1>Identity Matrix</h1>
+                    <p style="color:#8b949e; margin-bottom:30px;">Core personal details.</p>
+                    <label>First Name</label><input type="text" id="fname" placeholder="Ex: John">
+                    <label>Last Name</label><input type="text" id="lname" placeholder="Ex: Doe">
+                    <button type="button" class="continue-btn" onclick="validateAndNext(1, 2)">Proceed →</button>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="form-section" id="section2">
+                    <h1>Academic Profile</h1>
+                    <p style="color:#8b949e; margin-bottom:30px;">Your student credentials.</p>
+                    <label>Student ID</label><input type="text" id="studentID" placeholder="Ex: STU-2024">
+                    <label>Major Course</label><input type="text" id="major" placeholder="Ex: Physics">
+                    <button type="button" class="continue-btn" onclick="validateAndNext(2, 3)">Next Phase →</button>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="form-section" id="section3">
+                    <h1>Security Protocol</h1>
+                    <p style="color:#8b949e; margin-bottom:20px;">Access credentials verification.</p>
+
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Ex: student@college.com">
+
+                    <label>Create Password</label>
+                    <span class="hint">Exactly 8 chars: 6 digits, 1 Capital, 1 Small letter.</span>
+                    <input type="text" id="pass" placeholder="Ex: 123456Ab" maxlength="8">
+
+                    <button type="button" class="continue-btn" onclick="validateSecurityStep()">Verify Identity →</button>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="form-section" id="section4">
+                    <h1>Cognitive Test</h1>
+                    <p style="color:#8b949e; margin-bottom:30px;">Prove you are human.</p>
+                    <label id="mathLabel">Loading...</label>
+                    <input type="number" id="mathAnswer" placeholder="Result">
+                    <button type="button" class="continue-btn" onclick="checkMath()">Finalize Access →</button>
+                </div>
+
+                <!-- STEP 5 -->
+                <div class="form-section" id="section5">
+                    <h1>Access Granted</h1>
+                    <div class="id-card">
+                        <h2 id="cardName" style="color:var(--neon-cyan); margin-bottom:10px;"></h2>
+                        <p id="cardID" style="letter-spacing: 2px; font-weight:bold;"></p>
+                        <p id="cardMajor" style="opacity: 0.7; margin-top: 10px;"></p>
+                        <p id="cardEmail" style="font-size: 0.8rem; color: #8b949e; margin-top: 10px;"></p>
+                    </div>
+                    <button type="button" class="continue-btn" style="margin-top: 30px;" onclick="location.reload()">Reset System</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString();
+        let n1 = Math.floor(Math.random() * 10) + 1;
+        let n2 = Math.floor(Math.random() * 10) + 1;
+        let correctMath = n1 + n2;
+        document.getElementById('mathLabel').innerText = `Calculate: ${n1} + ${n2}`;
+
+        function validateAndNext(currentStep, nextStep) {
+            const section = document.getElementById(`section${currentStep}`);
+            const inputs = section.querySelectorAll('input');
+            let valid = true;
+
+            inputs.forEach(input => {
+                if (input.value.trim() === "") {
+                    input.style.borderColor = "var(--error-red)";
+                    valid = false;
+                } else {
+                    input.style.borderColor = "rgba(255, 255, 255, 0.1)";
+                }
+            });
+
+            if (valid) {
+                moveToStep(currentStep, nextStep);
+            } else {
+                triggerShake();
+            }
+        }
+
+        function validateSecurityStep() {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+
+            // Email condition: must have @ and .
+            const emailValid = email.includes("@") && email.includes(".");
+
+            // Password condition: exactly 8 chars, 6 digits, 1 upper, 1 lower
+            const hasSixDigits = (pass.match(/\d/g) || []).length === 6;
+            const hasOneUpper = (pass.match(/[A-Z]/g) || []).length === 1;
+            const hasOneLower = (pass.match(/[a-z]/g) || []).length === 1;
+            const passValid = pass.length === 8 && hasSixDigits && hasOneUpper && hasOneLower;
+
+            if (emailValid && passValid) {
+                moveToStep(3, 4);
+            } else {
+                if (!emailValid) alert("Please enter a valid Email Address!");
+                if (!passValid) alert("Invalid Password Format!\n- Must be 8 characters\n- Exactly 6 digits\n- Exactly 1 Capital\n- Exactly 1 Small");
+                triggerShake();
+            }
+        }
+
+        function moveToStep(current, next) {
+            document.getElementById(`section${current}`).classList.remove('active');
+            document.getElementById(`s${current}`).classList.remove('active');
+            document.getElementById(`section${next}`).classList.add('active');
+            document.getElementById(`s${next}`).classList.add('active');
+
+            if (next === 5) {
+                document.getElementById('cardName').innerText = document.getElementById('fname').value + " " + document.getElementById('lname').value;
+                document.getElementById('cardID').innerText = "ID: " + document.getElementById('studentID').value;
+                document.getElementById('cardMajor').innerText = "COURSE: " + document.getElementById('major').value;
+                document.getElementById('cardEmail').innerText = "EMAIL: " + document.getElementById('email').value;
+            }
+        }
+
+        function checkMath() {
+            const ans = document.getElementById('mathAnswer').value;
+            if (parseInt(ans) === correctMath) {
+                moveToStep(4, 5);
+            } else {
+                alert("Incorrect calculation!");
+                triggerShake();
+            }
+        }
+
+        function triggerShake() {
+            const frame = document.getElementById('portalFrame');
+            frame.style.border = "2px solid var(--error-red)";
+            setTimeout(() => {
+                frame.style.border = "2px solid rgba(0, 242, 255, 0.3)";
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
